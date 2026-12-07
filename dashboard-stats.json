@@ -1,41 +1,42 @@
 {
-  "inboxCount": 6,
-  "familyHealthCount": 288,
-  "financeCount": 43,
-  "projectsCount": 1294,
-  "housingCount": 32,
-  "mediaCount": 104,
-  "archiveCount": 10,
-  "templatesCount": 1,
-  "lifehubSizeBytes": 5366607586,
+  "inboxCount": 0,
+  "familyHealthCount": 0,
+  "financeCount": 0,
+  "projectsCount": 0,
+  "housingCount": 0,
+  "mediaCount": 0,
+  "archiveCount": 0,
+  "templatesCount": 0,
+  "lifehubSizeBytes": 0,
   "downloadsBacklog": 0,
-  "actionItemCount": 6,
+  "actionItemCount": 0,
   "inboxWeeklyChange": 0,
   "inboxTrend": [
     {
       "weekLabel": "Aug 14",
-      "count": 6,
+      "count": 0,
       "added": 0,
       "cleared": 0
     },
     {
       "weekLabel": "Aug 18",
-      "count": 6,
+      "count": 0,
       "added": 0,
       "cleared": 0
     },
     {
       "weekLabel": "Aug 27",
-      "count": 6,
+      "count": 0,
       "added": 0,
       "cleared": 0
     },
     {
       "weekLabel": "Sep 06",
-      "count": 6,
+      "count": 0,
       "added": 0,
       "cleared": 0
     }
   ],
-  "generatedAt": "2026-09-06T08:12:45.851674+00:00"
+  "generatedAt": "2026-09-06T08:12:45.851674+00:00",
+  "note": "Example data only. Real counts stay on the local machine."
 }

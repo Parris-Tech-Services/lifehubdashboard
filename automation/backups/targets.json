@@ -1,26 +1,26 @@
 [
   {
-    "id": "lifehub-ssd",
-    "label": "LifeHub SSD clone",
+    "id": "local-clone",
+    "label": "Local drive clone",
     "frequency": "Daily",
-    "location": "Desk drawer NVMe (2TB)",
-    "command": "rsync -ah --delete ~/LifeHub /Volumes/LifeHub-Clone",
+    "location": "External drive (example)",
+    "command": "rsync -ah --delete ~/LifeHub /Volumes/Backup",
     "max_age_hours": 36
   },
   {
-    "id": "icloud-drive",
-    "label": "iCloud Drive sync",
+    "id": "cloud-sync",
+    "label": "Cloud sync",
     "frequency": "Hourly",
-    "location": "Joshua's iCloud account",
-    "command": "open ~/Library/Mobile\\ Documents/com~apple~CloudDocs/LifeHub",
+    "location": "Cloud storage (example)",
+    "command": "Check cloud sync status",
     "max_age_hours": 3
   },
   {
     "id": "offsite",
-    "label": "Offsite cold storage",
+    "label": "Offsite copy",
     "frequency": "Monthly",
-    "location": "Bendigo safe deposit box",
-    "command": "Verify Backblaze snapshot 2025-10-01",
+    "location": "Offsite storage (example)",
+    "command": "Verify latest offsite snapshot",
     "max_age_hours": 24
   }
 ]
