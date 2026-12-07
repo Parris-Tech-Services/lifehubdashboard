@@ -27,3 +27,17 @@
 !scripts/**
 recent-files.json
 downloads-feed.json
+
+# Personal data exports: never commit (privacy guard)
+*.zip
+health_connect_export.db
+*Health*Connect*.zip
+*takeout*
+Takeout/
+export.xml
+apple_health_export/
+watch-history.*
+*watch_history*
+Records.json
+conversations.json
+*.age
