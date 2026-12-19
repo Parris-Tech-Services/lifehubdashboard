@@ -40,7 +40,7 @@
 - [x] 6. Add lightweight crafting recipes browser (`recipes`) with requirements preview.
 - [ ] 7. Add NPC affinity/reputation values that unlock dialogue and small perks.
 - [ ] 8. Add adaptive combat pacing options (`combat speed slow|normal|fast`) for readability.
-- [ ] 9. Add turn transcript export (`transcript save`) to local text for sharing/debugging.
+- [x] 9. Add turn transcript export (`transcript save`) to local text for sharing/debugging.
 - [ ] 10. Add seed control and deterministic replay (`seed`, `replay`) for challenge runs.
 
 ## Scripts & Data

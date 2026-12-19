@@ -4028,6 +4028,34 @@ function setupTextGameHistory(input, historyArray) {
   };
 }
 
+function downloadTranscript(variant) {
+  const output = variant === "v2" ? textGameV2Output : textGameOutput;
+  const transcript = Array.from(output.children, chunk => chunk.textContent).join("\n\n");
+  if (!transcript.trim()) {
+    setSaveStatus(variant, "No turns to export yet.", "warning");
+    return;
+  }
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([transcript, "\n"], { type: "text/plain;charset=utf-8" }));
+  link.download = `lifehub-${variant}-${new Date().toISOString().replace(/:/g, "-")}.txt`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+
+function resetGameSlots(variant) {
+  if (!confirm(`Delete all three ${variant} saves on this browser? The running game will continue. Autosave can create new saves.`)) return;
+  try {
+    for (const slot of ["slotA", "slotB", "slotC"]) {
+      const key = `${TEXT_GAME_SAVE_PREFIX}-${variant}-${slot}`;
+      localStorage.removeItem(key);
+      localStorage.removeItem(key + "-meta");
+    }
+    renderSlotMeta(variant);
+  } catch {
+    setSaveStatus(variant, "Could not reset all slots. Check browser storage access.", "danger");
+  }
+}
+
 function clearTextGameConsole(variant = "base") {
   const output = variant === "v2" ? textGameV2Output : textGameOutput;
   const status = variant === "v2" ? textGameV2Status : textGameStatus;
@@ -5415,10 +5443,21 @@ function bindEvents() {
     initTextGameEngine();
   });
 
+  document.querySelectorAll("[data-transcript]").forEach(button => {
+    button.addEventListener("click", () => downloadTranscript(button.dataset.transcript));
+  });
+  document.querySelectorAll("[data-reset-slots]").forEach(button => {
+    button.addEventListener("click", () => resetGameSlots(button.dataset.resetSlots));
+  });
+
   textGameForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!textGameInput?.value.trim()) return;
     const command = textGameInput.value.trim();
+    if (/^transcript\s+save$/i.test(command)) {
+      textGameInput.value = "";
+      return downloadTranscript("base");
+    }
     appendTextGameOutput(`> ${command}`);
     baseHistory.push(command);
     textGameInput.value = "";
@@ -5440,6 +5479,10 @@ function bindEvents() {
     event.preventDefault();
     if (!textGameV2Input?.value.trim()) return;
     const command = textGameV2Input.value.trim();
+    if (/^transcript\s+save$/i.test(command)) {
+      textGameV2Input.value = "";
+      return downloadTranscript("v2");
+    }
     appendTextGameV2Output(`> ${command}`);
     v2History.push(command);
     textGameV2Input.value = "";
