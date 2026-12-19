@@ -984,16 +984,15 @@ const QUEST_POOL = [
     reward: "Trail Token (map clarity)",
   },
 ];
-const TAVERN_BANTER = [
-  "“The archivist swears the cleanest vault always finds the missing key.”",
-  "A bard hums: “Three clicks to glory—refresh, review, rejoice.”",
-  "“Empty the Downloads satchel nightly; gremlins fear a tidy pack.”",
-  "The innkeeper whispers: “Back up your treasures; dragons love a second copy.”",
-  "“Rumor says the map spell reveals more under a comet’s light.”",
-  "A ranger notes: “Tag the trailhead—future-you thanks present-you.”",
-  "“Quests done before noon grant double bragging rights.”",
-  "The tinker: “Roll a d20 when stuck; high rolls mean ship it.”",
-];
+const TAVERN_BANTER = (() => {
+  try {
+    const lines = JSON.parse(document.getElementById("tavern-lines")?.textContent || "[]");
+    if (Array.isArray(lines)) return lines.filter(line => typeof line === "string" && line.trim());
+  } catch {
+    console.warn("Unable to read tavern lines.");
+  }
+  return [];
+})();
 const ENCOUNTER_TABLE = [
   "Friendly courier offering a shortcut (finish a quick action).",
   "Dusty mimic chest: choose a random folder to tidy.",

@@ -69,8 +69,8 @@
 ## Fun & Flavor
 - [ ] **TASK-00314** Daily text game world events with rotating buffs/affixes and an in-dashboard banner.
 - [ ] **TASK-00315** Micro-quests that map real chores to D&D prompts with streak bonuses.
-- [ ] **TASK-00316** Tavern Talk banter feed (JSON-driven) with rotating flavor lines and tips.
-- [ ] **TASK-00317** Dice roller + random tables (encounters/loot) with a tiny transcript log.
+- [x] **TASK-00316** Tavern Talk banter feed (JSON-driven) with rotating flavor lines and tips.
+- [x] **TASK-00317** Dice roller + random tables (encounters/loot) with a tiny transcript log.
 - [ ] **TASK-00318** Achievement badges for dashboard actions (refreshes, zero Inbox, triage runs).
 - [ ] **TASK-00319** Hidden easter egg (e.g., Konami code) that swaps to “pixel mode” theme or plays an 8-bit sting.
 - [ ] **TASK-00320** Lore blurbs for areas/cards (Finance = guild treasury, etc.) shown in detail view.
