@@ -41,3 +41,7 @@ watch-history.*
 Records.json
 conversations.json
 *.age
+
+# Python bytecode
+__pycache__/
+*.pyc

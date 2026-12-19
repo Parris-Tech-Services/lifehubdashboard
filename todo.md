@@ -48,7 +48,7 @@
 - [x] Provide a helper command (npm/pnpm script or Makefile) that runs `python3 scripts/build_text_game_sources.py` automatically when text-game Python files change.
 - [x] Improve `scripts/generate_directory_indexes.py` output further with hero icons or thumbnails (especially for Media folders) instead of plain text lists.
 - [x] Create a real search/indexer pipeline (e.g., scheduled `rg`/`ripgrep` dumps into JSON) that Copilot and the command palette can tap into for “find invoices mentioning RACV”-style queries.
-- [ ] **TASK-00299** Add lint/tests for the Python helper scripts (stats, Welltory, recent-files, directory indexes) so regressions are caught by CI before shipping.
+- [x] **TASK-00299** Add lint/tests for the Python helper scripts (stats, Welltory, recent-files, directory indexes) so regressions are caught by CI before shipping.
 - [x] Bundle a setup script that copies `directory.css` to every generated root (LifeHub + Downloads) automatically after running `generate_directory_indexes.py`.
 
 ## Misc

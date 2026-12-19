@@ -38,3 +38,19 @@ class DirectoryIndexRegressionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DirectoryNameTests(unittest.TestCase):
+    def test_special_characters_in_labels_and_links(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'A&B #1.txt').touch()
+            table = module.build_file_table(root)
+            self.assertIn('A&amp;B #1.txt', table)
+            self.assertIn('href="A%26B%20%231.txt"', table)
+            folder = root / 'Notes #2'
+            folder.mkdir()
+            (folder / 'A&B.txt').touch()
+            card = module.render_directory_card(folder, 0, root)
+            self.assertIn('href="Notes%20%232/"', card)
+            self.assertIn('A&amp;B.txt', card)

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+from html import escape
+from urllib.parse import quote
 import os
 import re
 from datetime import datetime
@@ -137,7 +139,7 @@ def build_breadcrumb(directory: Path) -> str:
     for name, path in parts:
         rel = os.path.relpath(path, directory)
         href = Path(rel).as_posix() or "."
-        links.append(BREADCRUMB_LINK.format(href=href, label=name or TITLE_LABEL))
+        links.append(BREADCRUMB_LINK.format(href=href, label=escape(name or TITLE_LABEL)))
     return " / ".join(links)
 
 
@@ -155,9 +157,9 @@ def build_directory_gallery(directory: Path) -> str:
 
 
 def render_directory_card(child: Path, index: int, parent: Path) -> str:
-    href = f"{child.name}/"
+    href = f"{quote(child.name)}/"
     summary = summarize_directory(child)
-    preview = "\n    ".join(f"<li>{item}</li>" for item in preview_items(child) or ["Empty folder"])
+    preview = "\n    ".join(f"<li>{escape(item)}</li>" for item in preview_items(child) or ["Empty folder"])
     modified = format_mtime(child)
     modified_iso = format_mtime_iso(child)
     hero = build_directory_hero(child, parent)
@@ -167,7 +169,7 @@ def render_directory_card(child: Path, index: int, parent: Path) -> str:
         modified=modified,
         modified_iso=modified_iso,
         href=href,
-        title=child.name,
+        title=escape(child.name),
         summary=summary["label"],
         preview=preview,
         hero=hero,
@@ -212,7 +214,7 @@ def build_directory_hero(child: Path, parent: Path) -> str:
     if not image:
         return "<div class=\"directory-hero placeholder\"></div>"
     rel = os.path.relpath(image, parent)
-    rel_path = Path(rel).as_posix()
+    rel_path = quote(Path(rel).as_posix())
     return f'<div class="directory-hero" style="background-image:url(\'{rel_path}\');"></div>'
 
 
@@ -255,7 +257,7 @@ def build_file_table(directory: Path) -> str:
         modified = format_mtime(child)
         iso = format_mtime_iso(child)
         modified_cell = f"<time datetime=\"{iso}\">{modified}</time>" if iso else modified
-        rows.append(ROW_TEMPLATE.format(href=child.name, label=child.name, size=size, modified=modified_cell))
+        rows.append(ROW_TEMPLATE.format(href=quote(child.name), label=escape(child.name), size=size, modified=modified_cell))
     if not rows:
         return "<p class=\"empty\">No files yet.</p>"
     table = """
@@ -372,8 +374,8 @@ def main() -> None:
         title = f"{TITLE_LABEL} / {relative}" if relative.parts else TITLE_LABEL
         intro = f"Pretty index for your {TITLE_LABEL} folder."
         html = TEMPLATE.format(
-            title=title,
-            intro=intro,
+            title=escape(title),
+            intro=escape(intro),
             breadcrumb=build_breadcrumb(directory),
             gallery=build_directory_gallery(directory),
             file_table=build_file_table(directory),
