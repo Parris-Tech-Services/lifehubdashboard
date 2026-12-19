@@ -33,11 +33,11 @@
 
 ## Fun Text Game 2025 Backlog
 - [x] 1. Add smarter unknown-command suggestions (typo/helpful alias hints instead of dead-end errors).
-- [ ] 2. Add `hint` command with contextual progression nudges (room + quest state aware).
-- [ ] 3. Add `examine [item|npc|room]` for richer descriptions and clue discovery.
-- [ ] 4. Add simple quest tracker UI command (`questlog`) with objectives and completion status.
-- [ ] 5. Add fast-travel checkpoints unlocked after first visit (camp, post, sanctum).
-- [ ] 6. Add lightweight crafting recipes browser (`recipes`) with requirements preview.
+- [x] 2. Add `hint` command with contextual progression nudges (room + quest state aware).
+- [x] 3. Add `examine [item|npc|room]` for richer descriptions and clue discovery.
+- [x] 4. Add simple quest tracker UI command (`questlog`) with objectives and completion status.
+- [x] 5. Add fast-travel checkpoints unlocked after first visit (camp, post, sanctum).
+- [x] 6. Add lightweight crafting recipes browser (`recipes`) with requirements preview.
 - [ ] 7. Add NPC affinity/reputation values that unlock dialogue and small perks.
 - [ ] 8. Add adaptive combat pacing options (`combat speed slow|normal|fast`) for readability.
 - [ ] 9. Add turn transcript export (`transcript save`) to local text for sharing/debugging.

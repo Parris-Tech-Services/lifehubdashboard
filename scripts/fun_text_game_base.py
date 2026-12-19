@@ -239,6 +239,9 @@ class Game:
             self._end_conversation()
             
         self.cur_room = nxt
+        self.checkpoints = getattr(self, "checkpoints", {"sanctum"})
+        if nxt in self.CHECKPOINTS.values():
+            self.checkpoints.add(nxt)
         self.look()
 
     def look(self) -> None:
@@ -548,9 +551,69 @@ class Game:
             for tok in wanted_tokens
         )
 
+    CHECKPOINTS = {"sanctum": "sanctum", "camp": "wilds_camp", "post": "wilds_post"}
+
+    def field_guide(self, cmd, args):
+        """Read current world state, including games saved before checkpoints."""
+        room = self.room()
+        query = self._normalize_item_query(" ".join(args))
+        quests = getattr(self, "_p6", {}).get("quests", {})
+        mats = getattr(self, "_p3", {}).get("mats", {})
+        if cmd == "examine":
+            if query in ("", "room", room.id, room.name.lower()):
+                self.look()
+            elif any(n.lower() == query for n in room.npcs):
+                clues = {"caretaker": "A key lies among the mossy pillars.",
+                         "trader": "A basket at the stall smells of fresh fish.",
+                         "ranger": "The buckles on the Ranger's pack are split.",
+                         "hermit": "A faintly luminous salve coats the mortar."}
+                self.say(clues.get(query, room.desc) + " Try talk " + query + ".")
+            else:
+                item = next((i for i in [*room.items, *self.player.inv.values()]
+                             if self._item_matches_query(i, query)), None)
+                if item:
+                    self.say(f"{item.name} — {item.desc}" + (" Try it at the East Gate." if item.id == "rust_key" else ""))
+                else:
+                    self.say("You cannot see that here.")
+        elif cmd == "travel":
+            visited = getattr(self, "checkpoints", {"sanctum"}) | {room.id}
+            options = {k:v for k,v in self.CHECKPOINTS.items() if v in visited}
+            if query not in options:
+                self.say("Visited checkpoints: " + ", ".join(options) + ". Walk to new ones first.")
+            elif self.player.hp <= 0:
+                self.say("Recover before travelling.")
+            else:
+                self._end_conversation()
+                self.cur_room = options[query]
+                self.look()
+        elif cmd == "recipes":
+            self.say(f"craft bandage — 1 fiber ({mats.get('fiber', 0)} held)")
+            self.say(f"cook — 1 fish ({mats.get('fish', 0)} held) at the camp fire")
+        elif cmd == "questlog":
+            for key, q in quests.items():
+                needs = ", ".join(f"{k} {mats.get(k,0)}/{n}" for k,n in q["need"].items())
+                status = q["state"].replace("_", " ")
+                detail = "Reward collected" if status == "turned in" else q["lore"] + " " + needs
+                self.say(f"{q['title']} ({key}) · {status} · {detail}")
+        elif cmd == "hint":
+            active = next((q for q in quests.values() if q["state"] in ("accepted", "completed")), None)
+            if active:
+                missing = [k for k,n in active["need"].items() if mats.get(k,0)<n]
+                self.say(active["title"] + " — " + ("Still needed: " + ", ".join(missing) if missing else "Return to the quest giver."))
+            if room.id == "gate" and "rust_key" in self.player.inv:
+                self.say("The key fits. Walk east.")
+            elif any(i.id == "rust_key" for i in room.items):
+                self.say("Examine the rusty key, then take it to the East Gate.")
+            elif room.id == "gate":
+                self.say("Go west to search the Sanctum for the key.")
+            elif room.npcs:
+                self.say("Try talk " + room.npcs[0] + ".")
+            else:
+                self.say(room.name + " · Try an exit: " + ", ".join(room.neighbors))
+
     def help(self) -> None:
         self.say(
-            "=== Commands ===\n"
+            "=== Commands ===\nGUIDE: hint, examine [target], questlog, travel [sanctum|camp|post], recipes\n"
             "MOVEMENT: n, s, e, w, move [dir]\n"
             "ACTIONS: take [item], drop [item], use [item], eat [item], inspect [item], equip [item], unequip [slot]\n"
             "DIALOGUE: talk [npc], ask [npc] [question], say [text], goodbye\n"
@@ -596,6 +659,10 @@ class Game:
         if not parts:
             return True
         cmd, args = parts[0].lower(), parts[1:]
+
+        if cmd in ("hint", "examine", "questlog", "travel", "recipes"):
+            self.field_guide(cmd, args)
+            return True
 
         ext = globals().get("ext_handle_command")
         if callable(ext):
